@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Mahasiswa SIAKAD Mini</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-sRI14kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous">
+  <style>
+    @media (min-width: 992px) {
+      .sidebar { top: 4.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar bg-primary sticky-top" data-bs-theme="dark">
+    <div class="container-fluid">
+      <button class="btn btn-outline-light btn-sm d-lg-none me-2" type="button"
+        data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar">Menu</button>
+      <a class="navbar-brand me-auto" href="#">SIAKAD Mini</a>
+      <span class="navbar-text small">Admin Prodi</span>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+      <aside class="col-lg-2 p-0 border-end bg-body-tertiary">
+        <div class="offcanvas-lg offcanvas-start sticky-lg-top sidebar" tabindex="-1"
+          id="sidebar" aria-labelledby="judulSidebar">
+          <div class="offcanvas-header">
+            <h2 class="offcanvas-title h5" id="judulSidebar">SIAKAD Mini</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+              data-bs-target="#sidebar" aria-label="Tutup"></button>
+          </div>
+          <div class="offcanvas-body p-lg-3">
+            <nav class="nav nav-pills flex-column w-100" aria-label="Menu utama">
+              <a class="nav-link" href="index.html">Dashboard</a>
+              <a class="nav-link active" aria-current="page" href="mahasiswa.html">Mahasiswa</a>
+              <a class="nav-link" href="#">Nilai</a>
+            </nav>
+          </div>
+        </div>
+      </aside>
+
+      <main class="col-lg-10 px-md-4 py-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <h1 class="h3 mb-0">Data Mahasiswa</h1>
+          <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal"
+            data-bs-target="#modalTambah">Tambah Mahasiswa</button>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h2 class="card-title h6 text-body-secondary">Aktif</h2>
+                <p class="card-text fs-3 fw-bold mb-0">1.248</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h2 class="card-title h6 text-body-secondary">Cuti</h2>
+                <p class="card-text fs-3 fw-bold mb-0">37</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h2 class="card-title h6 text-body-secondary">Non-aktif</h2>
+                <p class="card-text fs-3 fw-bold mb-0">52</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+          Batas pembaruan status mahasiswa: 30 November.
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header">
+            <h2 class="h5 mb-0">Mahasiswa Terbaru</h2>
+          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>Nadia Pratama</span>
+              <span class="badge text-bg-primary">Angkatan 2025</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>Bagas Wijaya</span>
+              <span class="badge text-bg-primary">Angkatan 2025</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>Siti Rahmawati</span>
+              <span class="badge text-bg-secondary">Angkatan 2024</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-body pb-0">
+            <div class="row g-2">
+              <div class="col-md-8">
+                <label for="cari" class="form-label">Cari NIM atau nama</label>
+                <input type="search" id="cari" class="form-control" placeholder="Ketik NIM atau nama...">
+              </div>
+              <div class="col-md-4">
+                <label for="filterStatus" class="form-label">Filter status</label>
+                <select id="filterStatus" class="form-select">
+                  <option value="Semua" selected>Semua</option>
+                  <option value="Aktif">Aktif</option>
+                  <option value="Cuti">Cuti</option>
+                  <option value="Non-aktif">Non-aktif</option>
+                </select>
+              </div>
+            </div>
+            <p id="infoCari" class="small text-body-secondary mt-2" aria-live="polite"></p>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle caption-top mb-0" id="tabelMhs">
+              <caption class="px-3">Mahasiswa terdaftar</caption>
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">NIM</th>
+                  <th scope="col">Nama</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="text-end">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2310010001</td>
+                  <th scope="row">Rina Aulia</th>
+                  <td><span class="badge text-bg-success">Aktif</span></td>
+                  <td class="text-end">
+                    <button type="button" class="btn btn-outline-secondary btn-sm me-1"
+                      data-bs-toggle="modal" data-bs-target="#modalDetail"
+                      data-nim="2310010001" data-nama="Rina Aulia"
+                      aria-label="Detail Rina Aulia">Detail</button>
+                    <button type="button" class="btn btn-outline-danger btn-sm"
+                      data-bs-toggle="modal" data-bs-target="#modalHapus"
+                      data-nama="Rina Aulia" aria-label="Hapus Rina Aulia">Hapus</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2310010002</td>
+                  <th scope="row">Fajar Nugroho</th>
+                  <td><span class="badge text-bg-warning">Cuti</span></td>
+                  <td class="text-end">
+                    <button type="button" class="btn btn-outline-secondary btn-sm me-1"
+                      data-bs-toggle="modal" data-bs-target="#modalDetail"
+                      data-nim="2310010002" data-nama="Fajar Nugroho"
+                      aria-label="Detail Fajar Nugroho">Detail</button>
+                    <button type="button" class="btn btn-outline-danger btn-sm"
+                      data-bs-toggle="modal" data-bs-target="#modalHapus"
+                      data-nama="Fajar Nugroho" aria-label="Hapus Fajar Nugroho">Hapus</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2310010003</td>
+                  <th scope="row">Dina Lestari</th>
+                  <td><span class="badge text-bg-secondary">Non-aktif</span></td>
+                  <td class="text-end">
+                    <button type="button" class="btn btn-outline-secondary btn-sm me-1"
+                      data-bs-toggle="modal" data-bs-target="#modalDetail"
+                      data-nim="2310010003" data-nama="Dina Lestari"
+                      aria-label="Detail Dina Lestari">Detail</button>
+                    <button type="button" class="btn btn-outline-danger btn-sm"
+                      data-bs-toggle="modal" data-bs-target="#modalHapus"
+                      data-nama="Dina Lestari" aria-label="Hapus Dina Lestari">Hapus</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalDetail" tabindex="-1" aria-labelledby="judulDetail" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="judulDetail">Detail Mahasiswa</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-3">NIM</dt>
+            <dd class="col-sm-9 detail-nim">-</dd>
+            <dt class="col-sm-3">Nama Lengkap</dt>
+            <dd class="col-sm-9 detail-nama">-</dd>
+          </dl>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalTambah" tabindex="-1" aria-labelledby="judulTambah"
+    aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-fullscreen-sm-down">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="judulTambah">Tambah Mahasiswa</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div id="alertForm" class="alert alert-danger d-none" role="alert"></div>
+          <form id="formTambah">
+            <label for="inNim" class="form-label">NIM</label>
+            <input type="text" class="form-control mb-3" id="inNim" inputmode="numeric" required>
+
+            <label for="inNama" class="form-label">Nama lengkap</label>
+            <input type="text" class="form-control mb-3" id="inNama" required>
+
+            <label for="inStatus" class="form-label">Status</label>
+            <select id="inStatus" class="form-select">
+              <option value="Aktif" selected>Aktif</option>
+              <option value="Cuti">Cuti</option>
+              <option value="Non-aktif">Non-aktif</option>
+            </select>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" form="formTambah" class="btn btn-primary">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalHapus" tabindex="-1" aria-labelledby="judulHapus" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="judulHapus">Konfirmasi Hapus</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">Hapus data <strong class="nama-target"></strong>?</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-danger" id="btnYaHapus">Ya, hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toastInfo" class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">SIAKAD Mini</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Tutup"></button>
+      </div>
+      <div class="toast-body" id="isiToast"></div>
+    </div>
+  </div>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPV1z7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <script>
+    const tbody = document.querySelector('#tabelMhs tbody');
+    const cari = document.getElementById('cari');
+    const filterStatus = document.getElementById('filterStatus');
+    const info = document.getElementById('infoCari');
+
+    function badgeClassByStatus(status) {
+      if (status === 'Aktif') return 'badge text-bg-success';
+      if (status === 'Cuti') return 'badge text-bg-warning';
+      return 'badge text-bg-secondary';
+    }
+
+    function saring() {
+      const kata = cari.value.trim().toLowerCase();
+      const statusDipilih = filterStatus.value;
+      const semua = tbody.querySelectorAll('tr');
+      let jumlah = 0;
+
+      semua.forEach((tr) => {
+        const nimTeks = tr.cells[0] ? tr.cells[0].textContent.toLowerCase() : '';
+        const namaTeks = tr.cells[1] ? tr.cells[1].textContent.toLowerCase() : '';
+        const statusTeks = tr.cells[2] ? tr.cells[2].textContent.trim() : '';
+
+        const cocokTeks = nimTeks.includes(kata) || namaTeks.includes(kata);
+        const cocokStatus = statusDipilih === 'Semua' || statusTeks === statusDipilih;
+        const cocok = cocokTeks && cocokStatus;
+
+        tr.classList.toggle('d-none', !cocok);
+        if (cocok) jumlah++;
+      });
+
+      info.textContent = `${jumlah} dari ${semua.length} mahasiswa ditampilkan`;
+    }
+
+    cari.addEventListener('input', saring);
+    filterStatus.addEventListener('change', saring);
+    saring();
+
+    function tampilkanToast(pesan) {
+      document.getElementById('isiToast').textContent = pesan;
+      bootstrap.Toast.getOrCreateInstance(document.getElementById('toastInfo')).show();
+    }
+
+    function sel(tag, teks) {
+      const el = document.createElement(tag);
+      el.textContent = teks;
+      return el;
+    }
+
+    const modalDetail = document.getElementById('modalDetail');
+    modalDetail.addEventListener('show.bs.modal', (e) => {
+      const pemicu = e.relatedTarget;
+      modalDetail.querySelector('.detail-nim').textContent = pemicu.dataset.nim || '-';
+      modalDetail.querySelector('.detail-nama').textContent = pemicu.dataset.nama || '-';
+    });
+
+    const modalTambah = document.getElementById('modalTambah');
+    const formTambah = document.getElementById('formTambah');
+    const alertForm = document.getElementById('alertForm');
+
+    modalTambah.addEventListener('shown.bs.modal', () => {
+      document.getElementById('inNim').focus();
+    });
+
+    formTambah.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nim = document.getElementById('inNim').value.trim();
+      const nama = document.getElementById('inNama').value.trim();
+      const status = document.getElementById('inStatus').value;
+
+      if ([...tbody.rows].some((tr) => tr.cells[0].textContent.trim() === nim)) {
+        alertForm.textContent = `NIM ${nim} sudah terdaftar. Periksa kembali isian.`;
+        alertForm.classList.remove('d-none');
+        return;
+      }
+
+      alertForm.classList.add('d-none');
+
+      const tr = document.createElement('tr');
+      const thNama = sel('th', nama);
+      thNama.scope = 'row';
+
+      const badge = sel('span', status);
+      badge.className = badgeClassByStatus(status);
+      const tdStatus = document.createElement('td');
+      tdStatus.append(badge);
+
+      const btnDetail = sel('button', 'Detail');
+      btnDetail.type = 'button';
+      btnDetail.className = 'btn btn-outline-secondary btn-sm me-1';
+      btnDetail.setAttribute('data-bs-toggle', 'modal');
+      btnDetail.setAttribute('data-bs-target', '#modalDetail');
+      btnDetail.dataset.nim = nim;
+      btnDetail.dataset.nama = nama;
+      btnDetail.setAttribute('aria-label', `Detail ${nama}`);
+
+      const btnHapus = sel('button', 'Hapus');
+      btnHapus.type = 'button';
+      btnHapus.className = 'btn btn-outline-danger btn-sm';
+      btnHapus.setAttribute('data-bs-toggle', 'modal');
+      btnHapus.setAttribute('data-bs-target', '#modalHapus');
+      btnHapus.dataset.nama = nama;
+      btnHapus.setAttribute('aria-label', `Hapus ${nama}`);
+
+      const tdAksi = document.createElement('td');
+      tdAksi.className = 'text-end';
+      tdAksi.append(btnDetail, btnHapus);
+
+      tr.append(sel('td', nim), thNama, tdStatus, tdAksi);
+      tbody.prepend(tr);
+
+      formTambah.reset();
+      bootstrap.Modal.getInstance(modalTambah).hide();
+      saring();
+      tampilkanToast(`${nama} berhasil ditambahkan.`);
+    });
+
+    const modalHapus = document.getElementById('modalHapus');
+    let barisTarget = null;
+
+    modalHapus.addEventListener('show.bs.modal', (e) => {
+      barisTarget = e.relatedTarget.closest('tr');
+      modalHapus.querySelector('.nama-target').textContent = e.relatedTarget.dataset.nama;
+    });
+
+    document.getElementById('btnYaHapus').addEventListener('click', () => {
+      const nama = modalHapus.querySelector('.nama-target').textContent;
+      if (barisTarget) {
+        barisTarget.remove();
+      }
+      bootstrap.Modal.getInstance(modalHapus).hide();
+      saring();
+      tampilkanToast(`Data ${nama} dihapus.`);
+    });
+
+    modalHapus.addEventListener('hidden.bs.modal', () => {
+      if (barisTarget && !barisTarget.isConnected) {
+        cari.focus();
+      }
+    });
+  </script>
+</body>
+</html>
